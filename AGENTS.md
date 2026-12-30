@@ -46,14 +46,16 @@ Consulte `.github/workflows/ci.yml` para os checks de integração HTTP, contain
 
 ## Documentação e skills
 
-Mantenha o README como ponto de entrada e a wiki como documentação detalhada. Preserve funcionalidades planejadas, distinguindo-as do que está implementado. Registre evidências e o commit de referência em revisões da documentação; evite contagens de testes e outros números que envelhecem neste guia.
+Mantenha o README como ponto de entrada. A wiki e a pasta `docs/` podem receber documentação detalhada. Preserve funcionalidades planejadas, distinguindo-as do que está implementado. Registre evidências e o commit de referência em revisões da documentação; evite contagens de testes e outros números que envelhecem neste guia.
 
-- Não crie pasta `docs` nem arquivos avulsos de documentação no repositório. Atualize o README ou as páginas existentes da wiki, reaproveitando o conteúdo já documentado e evitando duplicação. Convenções permanentes de agentes ficam neste `AGENTS.md`; procedimentos reutilizáveis ficam nas skills locais.
+- Crie ou atualize documentos em `docs/` sobre o projeto, arquitetura, requisitos, regras de negócio e planejamento de funcionalidades. Planos do `grill-me` e do OpenSpec podem ser versionados no repositório. Respeite a estrutura própria de cada ferramenta quando definida.
+- Na wiki, atualize páginas existentes ou crie novas para assuntos que mereçam uma página própria. Use links entre os destinos para evitar duplicação.
+- Mantenha convenções permanentes de agentes neste `AGENTS.md` e procedimentos reutilizáveis nas skills locais.
 
 As skills locais em `.agents/skills` são selecionáveis automaticamente quando pertinentes:
 
 - [salgados-padronizar-telas](.agents/skills/salgados-padronizar-telas/SKILL.md): criação e ajustes de telas, formulários, edição, listagens e notificações.
 - [salgados-atualizar-card-pr](.agents/skills/salgados-atualizar-card-pr/SKILL.md): revisão de escopo de tarefas e redação de cards e PRs a partir das branches.
-- [salgados-sincronizar-documentacao](.agents/skills/salgados-sincronizar-documentacao/SKILL.md): atualização ou conferência do README, wiki, `AGENTS.md` e skills locais conforme mudanças na implementação, nas convenções ou nos procedimentos.
+- [salgados-sincronizar-documentacao](.agents/skills/salgados-sincronizar-documentacao/SKILL.md): criação, revisão e atualização de documentos em `docs/`, planos de funcionalidades e páginas da wiki, além da manutenção do README, `AGENTS.md` e skills locais.
 
 Os procedimentos dessas três skills não utilizam o Notion, nem para buscar contexto, nem para salvar resultados. Use repositório, conversa e GitHub conforme o pedido. A disponibilidade de uma skill não autoriza publicar conteúdo, criar PRs ou realizar operações externas fora do que foi solicitado.
