@@ -35,10 +35,18 @@
 <div id="painel-sistema" class="hidden">
 
     <header>
-        <a class="brand" href="#inicio" aria-label="Salgados da Lúcia Kojima - início">
-            <img class="brand-logo" src="imagens/logo-transparente.png" alt="Logo Salgados da Lúcia Kojima">
-            <span>Salgados da Lúcia Kojima</span>
-        </a>
+        <div class="cabecalho-inicio">
+            <button id="alternar-menu" type="button" aria-controls="menu-lateral" aria-expanded="true"
+                    aria-label="Fechar menu">
+                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3 5h18M3 12h18M3 19h18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                </svg>
+            </button>
+            <a class="brand" href="#inicio" aria-label="Salgados da Lúcia Kojima - início">
+                <img class="brand-logo" src="imagens/logo-transparente.png" alt="Logo Salgados da Lúcia Kojima">
+                <span>Salgados da Lúcia Kojima</span>
+            </a>
+        </div>
         <nav class="social-links" aria-label="Redes sociais">
             <a href="https://www.instagram.com/salgadosdaluciakojima/" target="_blank" rel="noopener noreferrer"
                aria-label="Abrir Instagram em uma nova guia">
@@ -52,8 +60,9 @@
     </header>
 
     <div class="layout-container">
-        <aside class="sidebar">
-            <nav>
+        <div id="fundo-menu" hidden></div>
+        <aside class="sidebar" id="menu-lateral">
+            <nav aria-label="Menu principal">
                 <a class="nav-link active" data-module="inicio" href="#">Início</a>
                 <a class="nav-link" data-module="pedido" href="#">Pedidos</a>
                 <a class="nav-link" data-module="salgado" href="#">Salgados</a>
@@ -64,9 +73,7 @@
         </aside>
 
         <main class="content">
-            <section id="conteudo-dinamico" class="page-section">
-                <h1>Bem-vindo ao Painel</h1>
-            </section>
+            <section id="conteudo-dinamico" class="page-section"></section>
         </main>
     </div>
 

@@ -15,38 +15,68 @@ const modulos = [
 
 function ambiente([pasta, arquivo, idLista, listar, criarCard, template]) {
     const elementos = new Map();
+
     function elemento(id) {
         if (!elementos.has(id)) elementos.set(id, {
-            dataset: {}, style: {setProperty(nome, valor) { this[nome] = valor; }}, children: [{}], isConnected: true, inert: false,
+            dataset: {}, style: {
+                setProperty(nome, valor) {
+                    this[nome] = valor;
+                }
+            }, children: [{}], isConnected: true, inert: false,
             alturaNatural: 210,
             alturasCards: [160, 210],
             innerHTML: 'cards existentes', textContent: 'Página 1 de 3', scrollTop: 120,
-            setAttribute(nome, valor) { this[nome] = valor; },
-            getAttribute(nome) { return this[nome]; },
-            getBoundingClientRect() { return {height: this.alturaNatural}; },
-            addEventListener() {},
-            querySelector() { return elemento(`${id}-filho`); },
+            setAttribute(nome, valor) {
+                this[nome] = valor;
+            },
+            getAttribute(nome) {
+                return this[nome];
+            },
+            getBoundingClientRect() {
+                return {height: this.alturaNatural};
+            },
+            addEventListener() {
+            },
+            querySelector() {
+                return elemento(`${id}-filho`);
+            },
             querySelectorAll() {
                 return this.alturasCards.map(altura => ({
                     getBoundingClientRect: () => ({height: Math.max(altura, parseFloat(this.style['--altura-card']) || 0)})
                 }));
             },
-            classList: {toggle() {}}
+            classList: {
+                toggle() {
+                }
+            }
         });
         return elementos.get(id);
     }
+
     const consultas = [];
     const observadores = [];
     const notificacoes = [];
     const contexto = vm.createContext({
-        document: {getElementById: elemento, addEventListener() {}},
+        document: {
+            getElementById: elemento, addEventListener() {
+            }
+        },
         URLSearchParams,
         ResizeObserver: class {
-            constructor(callback) { observadores.push(callback); }
-            observe() {}
-            disconnect() {}
+            constructor(callback) {
+                observadores.push(callback);
+            }
+
+            observe() {
+            }
+
+            disconnect() {
+            }
         },
-        console: {error() {}},
+        console: {
+            error() {
+            }
+        },
         notificarErro(titulo, erro) {
             notificacoes.push({titulo, mensagem: erro.message});
             return erro.message;
@@ -64,7 +94,14 @@ function ambiente([pasta, arquivo, idLista, listar, criarCard, template]) {
     }
     vm.runInContext(`${template} = 'template em cache';`, contexto);
     contexto[criarCard] = item => `card-${item.id}`;
-    return {lista: elemento(idLista), elemento, consultas, observadores, notificacoes, listar: (...args) => contexto[listar](...args)};
+    return {
+        lista: elemento(idLista),
+        elemento,
+        consultas,
+        observadores,
+        notificacoes,
+        listar: (...args) => contexto[listar](...args)
+    };
 }
 
 function pagina(id, numero = 1) {

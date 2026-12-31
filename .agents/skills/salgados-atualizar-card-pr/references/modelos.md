@@ -2,7 +2,7 @@
 
 Use as estruturas abaixo quando forem pertinentes; preserve formatos ou seções existentes que contenham informação útil. Substitua as orientações pelo conteúdo apurado, sem inventar requisitos ou evidências.
 
-Para cards/issues e PRs, configure **Assignees** incluindo `matheus-vsm` e **Labels** com classificações existentes pertinentes. Esses são campos do GitHub; mencioná-los no corpo não substitui seu preenchimento. Preserve valores existentes. Em propostas de texto, indique os metadados recomendados sem publicá-los.
+Para cards/issues e PRs, configure **Assignees** incluindo `matheus-vsm` e **Labels** com classificações existentes pertinentes. Esses são campos do GitHub; mencioná-los no corpo não substitui seu preenchimento. Preserve valores existentes. Confira também Type, Start date, Status, prazos e demais campos aplicáveis conforme as [regras de preenchimento](../SKILL.md#preenchimento-dos-campos). Em propostas de texto, indique os metadados recomendados sem publicá-los.
 
 ## Card
 

@@ -3,6 +3,47 @@ document.addEventListener('DOMContentLoaded', function () {
     const telaLogin = document.getElementById('tela-login');
     const painelSistema = document.getElementById('painel-sistema');
     const conteudoDinamico = document.getElementById('conteudo-dinamico');
+    const botaoMenu = document.getElementById('alternar-menu');
+    const menu = document.getElementById('menu-lateral');
+    const fundoMenu = document.getElementById('fundo-menu');
+    const conteudo = document.querySelector('.content');
+    const telaPequena = window.matchMedia('(max-width: 768px)');
+    let abertoNoDesktop = true;
+
+    function exibirMenu(aberto) {
+        const sobreposto = telaPequena.matches && aberto;
+        const devolverFoco = !aberto && (!fundoMenu.hidden || menu.contains(document.activeElement));
+
+        menu.hidden = !aberto;
+        fundoMenu.hidden = !sobreposto;
+        conteudo.inert = sobreposto;
+
+        botaoMenu.setAttribute('aria-expanded', String(aberto));
+        botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
+        if (devolverFoco) botaoMenu.focus();
+    }
+
+    function ajustarMenuAoTamanho() {
+        exibirMenu(!telaPequena.matches && abertoNoDesktop);
+    }
+
+    function fecharMenuMovel() {
+        if (fundoMenu.hidden) return;
+        exibirMenu(false);
+    }
+
+    botaoMenu.addEventListener('click', () => {
+        const abrir = menu.hidden;
+        if (!telaPequena.matches) abertoNoDesktop = abrir;
+        exibirMenu(abrir);
+    });
+    fundoMenu.addEventListener('click', fecharMenuMovel);
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape') fecharMenuMovel();
+    });
+    telaPequena.addEventListener('change', ajustarMenuAoTamanho);
+    ajustarMenuAoTamanho();
 
     const MODULOS = {
         inicio: {
@@ -140,6 +181,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (linkAtivoAnterior) linkAtivoAnterior.classList.remove('active');
             this.classList.add('active');
 
+            fecharMenuMovel();
             carregarModulo(this.dataset.module);
         });
     });

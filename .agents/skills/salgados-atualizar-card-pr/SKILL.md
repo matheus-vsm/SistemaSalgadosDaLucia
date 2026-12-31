@@ -1,6 +1,6 @@
 ---
 name: salgados-atualizar-card-pr
-description: "Revisar o escopo de cards e preparar títulos e descrições de PRs do Sistema Salgados da Lúcia a partir de tarefas, branches e commits. Usar para redação ou atualização solicitada de cards e PRs."
+description: "Revisar o escopo de cards e preencher metadados no GitHub Projects e preparar títulos e descrições de PRs do Sistema Salgados da Lúcia a partir de tarefas, branches e commits. Usar para redação ou atualização solicitada de cards e PRs."
 ---
 
 # Atualizar cards e PRs do Salgados
@@ -35,8 +35,23 @@ Consulte [modelos de card e PR](references/modelos.md) para a estrutura. Adapte 
 
 - Card: descreva o trabalho a realizar com Objetivo, Requisitos e Critérios de aceite. Use requisitos no nível do resultado esperado; não transforme cada seletor, campo reposicionado ou detalhe já implementado em requisito. Nomeie entidades específicas quando a diferença entre elas for relevante para o escopo.
 - PR: descreva o comportamento entregue e a razão das mudanças, com validações reais e limitações. Identifique correções complementares sem confundi-las com os objetivos principais.
-- Use o [GitHub Projects](https://github.com/users/matheus-vsm/projects/3) para acompanhar as tarefas. Preserve identificadores, vínculos com issues e PRs, hierarquia, metadados e histórico relevante dos cards migrados e novos. Não altere status ou relações apenas por reescrever título e descrição. Para responsáveis e labels, aplique a convenção abaixo sem remover valores existentes.
+- Use o [GitHub Projects](https://github.com/users/matheus-vsm/projects/3) para acompanhar as tarefas. Preserve identificadores, vínculos com issues e PRs, hierarquia, metadados e histórico relevante dos cards migrados e novos. Não altere status ou relações apenas por reescrever título e descrição. Para os demais campos, aplique as regras abaixo sem remover valores existentes.
 - Não atribua resultados antigos de testes à revisão atual. Se citar evidência de uma execução anterior, identifique sua origem e não a apresente como execução própria.
+
+## Preenchimento dos campos
+
+Nas criações e atualizações autorizadas, consulte os campos, valores atuais e opções disponíveis na origem e no item vinculado do [Project do Salgados](https://github.com/users/matheus-vsm/projects/3). Use a integração do GitHub e, se ela não expuser algum campo, confira pela interface do GitHub ou pela CLI autenticada quando disponível. Preencha os campos aplicáveis em branco e preserve os já definidos, salvo correção solicitada. Não crie campos, opções ou vínculos para completar o cadastro.
+
+| Campo | Como preencher |
+| --- | --- |
+| Assignees e Labels | Na issue ou no PR, inclua `matheus-vsm` e as classificações existentes pertinentes, conforme as regras abaixo. |
+| Type | Use o tipo da issue que corresponde ao objetivo principal, como Feature, Bug ou Task, se disponível. Se o quadro tiver um campo próprio de tipo, confira suas opções separadamente. Não aplique o tipo nativo de issue a PRs. |
+| Start date | Use a data de início informada ou registrada. Na ausência dela, aceite como referência a primeira evidência de execução específica da tarefa, como o primeiro commit pertinente. Informe a origem da estimativa. Para trabalho ainda não iniciado, só preencha se houver início planejado explícito. |
+| Target date e demais datas | Use prazos e marcos confirmados. Não deduza entrega ou conclusão da abertura do PR. |
+| Status | Aplique a regra de novas tarefas acima. Preserve o status de itens existentes em atualizações de texto ou metadados. |
+| Priority, Size, Estimate, Iteration, Milestone e outros campos | Use apenas valores sustentados pelo planejamento, por decisão explícita ou por critérios documentados do projeto. Respeite o formato e as opções de cada campo. |
+
+Após salvar, releia a origem e o item do Project. Confira cada valor e informe campos aplicáveis pendentes por falta de evidência, opção ou permissão. Diferencie campos indisponíveis de campos verificados em branco. Em propostas sem publicação, indique os valores sugeridos e as pendências.
 
 ## Entrega e edição externa
 
