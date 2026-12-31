@@ -134,5 +134,7 @@ test('login inválido mantém mensagem do backend; login válido exibe sucesso e
     assert.equal(a.storage.get('accessToken'), 'acesso');
     assert.equal(a.storage.get('refreshToken'), 'renovacao');
     assert.equal(a.elemento('tela-login').classList.contains('hidden'), true);
+    assert.equal(a.consultas.at(-1).url, 'inicio/html/inicio.html');
+    assert.equal(a.elemento('conteudo-dinamico').innerHTML, '<h1>Início</h1>');
     assert.equal(a.cartoes().length, 2);
 });
