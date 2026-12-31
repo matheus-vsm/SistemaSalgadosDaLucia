@@ -13,7 +13,11 @@ test('saída aguarda a animação antes de remover o cartão e liberar a fila', 
         animacoes++;
         assert.equal(opcoes.duration, 220);
         assert.equal(quadros[1].opacity, 0);
-        return {finished: new Promise(resolve => { terminar = resolve; })};
+        return {
+            finished: new Promise(resolve => {
+                terminar = resolve;
+            })
+        };
     };
     cartao.querySelector(seletorFechar).emitir('click');
     cartao.querySelector(seletorFechar).emitir('click');
@@ -105,7 +109,9 @@ test('a fila mantém a ordem e só conta tempo ao exibir', () => {
 test('Escape no cartão fecha só a notificação e restaura o foco', () => {
     const a = ambiente();
     let modalFechado = false;
-    a.documento.addEventListener('keydown', () => { modalFechado = true; });
+    a.documento.addEventListener('keydown', () => {
+        modalFechado = true;
+    });
     a.contexto.mostrarNotificacao({tipo: 'erro', titulo: 'Falha'});
     const fechar = a.cartoes()[0].querySelector(seletorFechar);
     fechar.focus();

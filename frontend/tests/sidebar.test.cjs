@@ -80,7 +80,10 @@ test('a navegação fecha o menu somente no celular e preserva o link ativo', ()
         const a = painel(movel);
         if (movel) a.botao.emitir('click');
         a.respostas.push(new Response('<h1>Início</h1>'));
-        a.inicio.eventos.click[0].call(a.inicio, {preventDefault() {}});
+        a.inicio.eventos.click[0].call(a.inicio, {
+            preventDefault() {
+            }
+        });
         a.verificar(!movel);
         a.botao.emitir('click');
         a.verificar(movel);

@@ -13,11 +13,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function exibirMenu(aberto) {
         const sobreposto = telaPequena.matches && aberto;
         const devolverFoco = !aberto && (!fundoMenu.hidden || menu.contains(document.activeElement));
+
         menu.hidden = !aberto;
         fundoMenu.hidden = !sobreposto;
         conteudo.inert = sobreposto;
+
         botaoMenu.setAttribute('aria-expanded', String(aberto));
         botaoMenu.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+
         if (devolverFoco) botaoMenu.focus();
     }
 

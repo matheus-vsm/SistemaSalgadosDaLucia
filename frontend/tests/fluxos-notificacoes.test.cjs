@@ -29,7 +29,9 @@ test('imagem do pedido acompanha a seleção mantendo a moldura visível', () =>
     assert.equal(select.value, '');
     assert.equal(preview.classList.contains('hidden'), true);
     mudar('1');
-    a.elemento('form-pedido').reset = () => { select.value = ''; };
+    a.elemento('form-pedido').reset = () => {
+        select.value = '';
+    };
     a.contexto.limparFormularioPedido();
     assert.equal(preview.classList.contains('hidden'), true);
     assert.equal(moldura.classList.contains('hidden'), false);
@@ -114,11 +116,20 @@ test('login inválido mantém mensagem do backend; login válido exibe sucesso e
     a.documento.eventos.DOMContentLoaded[0]();
     const enviar = a.elemento('form-login').eventos.submit[0];
     a.respostas.push(resposta(401, {message: 'Usuário ou senha inválidos.'}));
-    await enviar({preventDefault() {}});
+    await enviar({
+        preventDefault() {
+        }
+    });
     assert.equal(mensagem(a.cartoes()[0]), 'Usuário ou senha inválidos.');
     assert.equal(a.storage.size, 0);
-    a.respostas.push(resposta(200, {tokenAcesso: 'acesso', refreshToken: 'renovacao'}), new Response('<h1>Início</h1>'));
-    await enviar({preventDefault() {}});
+    a.respostas.push(resposta(200, {
+        tokenAcesso: 'acesso',
+        refreshToken: 'renovacao'
+    }), new Response('<h1>Início</h1>'));
+    await enviar({
+        preventDefault() {
+        }
+    });
     assert.ok(a.cartoes()[1].className.includes('lucia-notificacao-sucesso'));
     assert.equal(a.storage.get('accessToken'), 'acesso');
     assert.equal(a.storage.get('refreshToken'), 'renovacao');
