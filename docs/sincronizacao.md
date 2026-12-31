@@ -6,7 +6,8 @@ A [documentação local](README.md) é a referência do projeto. A [wiki do GitH
 
 - Aplicação na importação inicial: `000ef19`.
 - Revisão da wiki importada: `f62fb3293cedb1edc29b748bcb4bfa0be65aae3b`.
-- Pendências da importação: nenhuma. As páginas originais permanecem na wiki.
+- Documentação local conferida: `be3d3d3`.
+- Revisão publicada e conferida na wiki: `5b51a52bd577645c0e9dcff03e2e2f95121083c3`.
 
 ## Páginas correspondentes
 
@@ -32,6 +33,6 @@ O arquivo legado `_Sidebar.md.md` permanece na wiki como referência à página 
 
 ## Atualizações pendentes
 
-- **GitHub Projects** — atualizar [Início](README.md), [menu lateral](navegacao.md), [tecnologias](05-tecnologias.md), [planejamento](06-github-projects.md) e [rastreabilidade](09-testes-e-rastreabilidade.md) na próxima publicação autorizada. Renomear a página 6 e atualizar os links de planejamento.
+Nenhuma pendência na última conferência.
 
 Registre aqui as páginas criadas ou alteradas que aguardam publicação, com arquivo, destino e motivo. Quando o acesso voltar, compare todas as páginas com a última revisão sincronizada, inclusive as que mudaram diretamente na wiki. Retire cada pendência depois de conferir a publicação. Mantenha este controle apenas no repositório.
