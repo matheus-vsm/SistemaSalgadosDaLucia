@@ -35,7 +35,7 @@ Consulte [modelos de card e PR](references/modelos.md) para a estrutura. Adapte 
 
 - Card: descreva o trabalho a realizar com Objetivo, Requisitos e Critérios de aceite. Use requisitos no nível do resultado esperado; não transforme cada seletor, campo reposicionado ou detalhe já implementado em requisito. Nomeie entidades específicas quando a diferença entre elas for relevante para o escopo.
 - PR: descreva o comportamento entregue e a razão das mudanças, com validações reais e limitações. Identifique correções complementares sem confundi-las com os objetivos principais.
-- Preserve identificadores do Jira, vínculos, hierarquia, metadados e histórico relevante. Não altere status ou relações apenas por reescrever título e descrição. Para responsáveis e labels, aplique a convenção abaixo sem remover valores existentes.
+- Use o [GitHub Projects](https://github.com/users/matheus-vsm/projects/3) para acompanhar as tarefas. Preserve identificadores, vínculos com issues e PRs, hierarquia, metadados e histórico relevante dos cards migrados e novos. Não altere status ou relações apenas por reescrever título e descrição. Para responsáveis e labels, aplique a convenção abaixo sem remover valores existentes.
 - Não atribua resultados antigos de testes à revisão atual. Se citar evidência de uma execução anterior, identifique sua origem e não a apresente como execução própria.
 
 ## Entrega e edição externa

@@ -2,7 +2,7 @@
 
 ## Contexto e arquitetura
 
-Sistema de gestão de clientes, salgados, estoque, pedidos, compras e usuários. Consulte o README para execução e a wiki do repositório para requisitos, regras e documentação detalhada. Confirme comportamentos no código e nos testes; documentação pode estar desatualizada.
+Sistema de gestão de clientes, salgados, estoque, pedidos, compras e usuários. Consulte o README para execução e [a documentação local](docs/README.md) para requisitos, regras e documentação detalhada. Confirme comportamentos no código e nos testes; documentação pode estar desatualizada.
 
 Para qualquer trabalho neste projeto, não use o Notion: não consulte nem grave páginas, memórias ou skills nesse serviço. Use a conversa, os arquivos do repositório, este `AGENTS.md`, as skills locais, o README, a wiki e o GitHub conforme o pedido. Esta orientação específica do projeto prevalece sobre preferências gerais de memória no Notion.
 
@@ -46,14 +46,17 @@ Consulte `.github/workflows/ci.yml` para os checks de integração HTTP, contain
 
 ## Documentação e skills
 
-Mantenha o README como ponto de entrada e a wiki como documentação detalhada. Preserve funcionalidades planejadas, distinguindo-as do que está implementado. Registre evidências e o commit de referência em revisões da documentação; evite contagens de testes e outros números que envelhecem neste guia.
+Mantenha o README como ponto de entrada. Use `docs/` como fonte principal da documentação detalhada e mantenha a wiki sincronizada com ela, independentemente da visibilidade do repositório. Preserve funcionalidades planejadas, distinguindo-as do que está implementado. Registre evidências e o commit de referência em revisões da documentação; evite contagens de testes e outros números que envelhecem neste guia.
 
-- Não crie pasta `docs` nem arquivos avulsos de documentação no repositório. Atualize o README ou as páginas existentes da wiki, reaproveitando o conteúdo já documentado e evitando duplicação. Convenções permanentes de agentes ficam neste `AGENTS.md`; procedimentos reutilizáveis ficam nas skills locais.
+- Crie ou atualize documentos em `docs/` sobre o projeto, arquitetura, requisitos, regras de negócio e planejamento de funcionalidades. Planos do `grill-me` e do OpenSpec podem ser versionados no repositório. Respeite a estrutura própria de cada ferramenta quando definida.
+- Atualize primeiro os arquivos locais e depois as páginas correspondentes da wiki quando houver acesso e autorização. Preserve as páginas existentes e incorpore edições remotas válidas. Crie páginas para novos assuntos e mantenha os índices nos dois destinos.
+- Se a wiki ficar indisponível, inclusive após tornar o repositório privado, continue documentando em `docs/` e registre as pendências no [controle de sincronização](docs/sincronizacao.md). Na primeira sincronização com acesso restabelecido, inclusive se o repositório voltar a público, confira todo o conteúdo, reconcilie divergências e publique as pendências autorizadas. Confirme a publicação antes de dar baixa.
+- Mantenha convenções permanentes de agentes neste `AGENTS.md` e procedimentos reutilizáveis nas skills locais.
 
 As skills locais em `.agents/skills` são selecionáveis automaticamente quando pertinentes:
 
 - [salgados-padronizar-telas](.agents/skills/salgados-padronizar-telas/SKILL.md): criação e ajustes de telas, formulários, edição, listagens e notificações.
 - [salgados-atualizar-card-pr](.agents/skills/salgados-atualizar-card-pr/SKILL.md): revisão de escopo de tarefas e redação de cards e PRs a partir das branches.
-- [salgados-sincronizar-documentacao](.agents/skills/salgados-sincronizar-documentacao/SKILL.md): atualização ou conferência do README, wiki, `AGENTS.md` e skills locais conforme mudanças na implementação, nas convenções ou nos procedimentos.
+- [salgados-sincronizar-documentacao](.agents/skills/salgados-sincronizar-documentacao/SKILL.md): criação e revisão de documentos e planos locais, sincronização com a wiki e retomada de pendências, além da manutenção do README, `AGENTS.md` e skills locais.
 
 Os procedimentos dessas três skills não utilizam o Notion, nem para buscar contexto, nem para salvar resultados. Use repositório, conversa e GitHub conforme o pedido. A disponibilidade de uma skill não autoriza publicar conteúdo, criar PRs ou realizar operações externas fora do que foi solicitado.

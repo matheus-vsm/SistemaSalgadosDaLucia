@@ -1,5 +1,5 @@
 interface:
   display_name: "Sincronizar documentação do Salgados"
-  short_description: "Atualizar README, wiki, AGENTS.md e skills locais"
+  short_description: "Manter docs e planos locais e sincronizar a wiki do Salgados"
 policy:
   allow_implicit_invocation: true
