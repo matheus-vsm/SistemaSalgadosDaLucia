@@ -101,6 +101,7 @@ function ambiente(modulo) {
         document: documento, console: {error() {}}, URLSearchParams,
         CustomEvent: class { constructor(type, opcoes) { this.type = type; Object.assign(this, opcoes); } },
         scrollTo() {},
+        matchMedia: () => ({matches: false, addEventListener() {}}),
         localStorage: {getItem: chave => storage.get(chave), setItem: (chave, valor) => storage.set(chave, valor), removeItem: chave => storage.delete(chave)},
         fetch: async (url, opcoes) => {
             consultas.push({url, opcoes});
