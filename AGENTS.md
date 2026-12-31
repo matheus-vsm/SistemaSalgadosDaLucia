@@ -14,6 +14,7 @@ Para qualquer trabalho neste projeto, não use o Notion: não consulte nem grave
 
 - Acompanhe os padrões do módulo afetado: controllers para contratos HTTP, serviços para regras e transações, repositories para persistência e DTOs/mappers para entrada e saída. Valide os dados de entrada e mantenha validações de negócio nos serviços.
 - Evolua o banco por novas migrações Flyway. Siga o padrão de nomenclatura e de SQL de V1 a V14, com nomes em inglês descrevendo a operação e a tabela. Não renomeie nem reescreva migrações já aplicadas.
+- Ao alterar entidades, migrações, enums, validações, regras de negócio ou qualquer outro comportamento que afete a massa de teste, atualize o SQL original em `infra/seed/` na mesma alteração. Confira tanto o esquema do banco quanto a coerência dos exemplos, incluindo relacionamentos, estados, preços e totais. Mantenha a carga opcional e não versione a cópia na pasta de migrações.
 - Preserve contratos e permissões existentes salvo quando sua alteração fizer parte do pedido.
 - No frontend, respeite o carregamento dinâmico de `app.js` e a inicialização pelo evento `pagina:carregada`.
 - Reutilize os auxiliares de `frontend/js` para API, notificações, listagens, modais e CEP. `apiJson` retorna `{ response, data }` no sucesso e lança `ApiError` em falhas; preserve as mensagens específicas retornadas pelo backend.
@@ -23,6 +24,8 @@ Para qualquer trabalho neste projeto, não use o Notion: não consulte nem grave
 - Nas criações ou atualizações solicitadas de issues/cards e PRs no GitHub, inclua `matheus-vsm` em Assignees e preencha Labels com classificações pertinentes já existentes no repositório. Preserve responsáveis e labels existentes, salvo mudança solicitada. Para itens de Projects vinculados a issues/PRs, confira esses campos no item de origem. Não crie labels nem altere itens alheios à tarefa apenas para aplicar a convenção; informe impedimentos de acesso ou ausência de classificação adequada.
 
 ## Validação
+
+- Quando a mudança afetar a massa de teste, valide a carga em um MySQL isolado com as migrações atuais, seguindo o [procedimento do README](README.md#massa-de-dados-para-teste-opcional). Confira os cenários afetados pelas regras da aplicação, pois os INSERTs não passam pelos serviços Java. Informe qualquer verificação que não puder executar e o motivo.
 
 - Nos testes Java novos ou revisados, organize os cenários por comportamento com `@Nested` e use `@DisplayName` em português nas classes de teste, nos grupos e nos métodos de teste. Use testes parametrizados quando a mesma regra e as mesmas verificações se aplicarem a entradas diferentes.
 - Não crie classes de teste exclusivas para mappers ou DTOs. Verifique as conversões pelas entradas e respostas nos testes da classe principal. Quando necessário, inclua as validações de entrada em grupos `@Nested` desses testes, executando explicitamente o Validator para restrições declarativas; uma chamada direta ao serviço não executa `@Valid` automaticamente.

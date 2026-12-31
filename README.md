@@ -278,7 +278,8 @@ Não repita a inserção de um username já cadastrado. Saia com `exit;` e faça
 ### 5. Abra o sistema e faça login
 
 Acesse [http://127.0.0.1:5500](http://127.0.0.1:5500) e entre com o **username e a senha que acabou de escolher**.
-O banco começa sem cadastros de negócio; você pode cadastrar clientes e salgados para experimentar as telas.
+O banco começa sem cadastros de negócio. Você pode cadastrar clientes e salgados ou carregar a
+[massa de dados para teste](#massa-de-dados-para-teste-opcional).
 
 Para parar e voltar a usar depois, na mesma pasta:
 
@@ -452,6 +453,29 @@ também precisam ser provisionados nesse ambiente.
 
 O console H2 é habilitado em `/api/salgados-da-lucia-kojima/h2-console`, mas a configuração atual de segurança não
 libera essa rota nem configura os frames do console. O perfil, por si só, não garante acesso ao console pelo navegador.
+
+## Massa de dados para teste (opcional)
+
+Use apenas um **banco MySQL local e descartável**. A carga inclui clientes, salgados, estoque, compras e pedidos.
+Também cria o usuário `testezada` com perfil `ADMIN`. Configure primeiro seu próprio administrador com outro
+username e use suas credenciais para entrar no sistema.
+
+1. Confira o maior número de versão na [pasta de migrações](backend/src/main/resources/db/migration).
+2. Copie [`Vx__insert_exemples_datas.sql`](infra/seed/Vx__insert_exemples_datas.sql) de `infra/seed/` para
+   `backend/src/main/resources/db/migration/`. O Flyway ignora o arquivo enquanto ele estiver apenas em `infra/seed/`.
+3. **Substitua o `x` apenas no nome da cópia** pelo número seguinte à maior versão encontrada.
+   Se a última migração for `V15`, use `V16__insert_exemples_datas.sql`. Se for `V16`, use
+   `V17__insert_exemples_datas.sql`. Preserve os dois sublinhados e o restante do nome.
+4. Com Docker, execute `docker compose up -d --build --wait` na raiz do projeto. Sem Docker, reinicie a API
+   com o perfil padrão. O Flyway aplica a nova migração na inicialização.
+
+Mantenha a cópia local enquanto usar esse banco. Depois de aplicada, não a renomeie nem repita a carga com
+outra versão. Deixe a cópia fora dos commits e das imagens de produção para manter a carga opcional.
+
+O [CI](.github/workflows/ci.yml) testa a aplicação com e sem a massa em bancos MySQL separados.
+Na execução com a massa, o CI atribui a próxima versão à cópia, aplica as migrações e consulta os dados
+pela API. Também recria pedidos e compras para comparar os preços, subtotais e totais com os do SQL.
+Se uma mudança afetar esses exemplos, atualize o script em `infra/seed/` na mesma alteração.
 
 ## Autenticação e permissões
 

@@ -33,6 +33,10 @@ jobs:
 
   integration:
     needs: tests
+    strategy:
+      fail-fast: false
+      matrix:
+        database: [empty, seeded]
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
@@ -40,6 +44,9 @@ jobs:
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '22'
+      - name: Include optional seed as the next Flyway migration
+        if: matrix.database == 'seeded'
+        run: node infra/tests/prepare-seed.cjs
       - name: Isolated stack and real HTTP tests
         shell: bash
         run: |
@@ -51,6 +58,9 @@ jobs:
           docker compose --env-file .env.ci -p salgados-ci run --rm --no-deps \
             -e SPRING_PROFILES_ACTIVE=prod,bootstrap-admin \
             -e BOOTSTRAP_ADMIN_NAME -e BOOTSTRAP_ADMIN_USERNAME -e BOOTSTRAP_ADMIN_PASSWORD backend
+          if [[ '${{ matrix.database }}' == seeded ]]; then
+            node --test infra/tests/seed/compatibility.test.cjs
+          fi
           node --test infra/tests/*.test.cjs
       - name: Diagnostics
         if: failure()
