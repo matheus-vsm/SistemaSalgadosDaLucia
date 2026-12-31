@@ -45,7 +45,7 @@ formatação monetária brasileira e estilos com ajustes para telas menores.
 - Cadastro de salgados com criação automática do respectivo estoque.
 - Ajustes de estoque por variação positiva ou negativa, sem permitir saldo final negativo.
 - Pedidos associados a clientes, salgados e responsáveis ativos; edição permitida apenas para pedidos `EM_ANDAMENTO`.
-- No cadastro e na edição de pedidos, entrega exige endereço completo informado; retirada mantém endereço nulo. A tela preenche os campos com o endereço do cliente para conferência, mas a API não aplica esse preenchimento automaticamente. Veja as [regras de pedidos](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/3-%E2%80%90-Regras-de-Neg%C3%B3cio#pedidos).
+- No cadastro e na edição de pedidos, entrega exige endereço completo informado; retirada mantém endereço nulo. A tela preenche os campos com o endereço do cliente para conferência, mas a API não aplica esse preenchimento automaticamente. Veja as [regras de pedidos](docs/03-regras-de-negocio.md#pedidos).
 - Cálculo do preço unitário a partir do preço por cento, subtotais dos itens e total do pedido com frete.
 - Compras com recálculo de subtotais e total no cadastro e na edição.
 - Paginação e filtros, validação de dados, tratamento centralizado de exceções e DTOs para os contratos HTTP.
@@ -288,7 +288,7 @@ docker compose start --wait
 ```
 
 Os dados e o administrador continuam salvos. Não use `docker compose down -v`: ele apaga o banco.
-Veja [diagnóstico e operação do Docker](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP#solução-de-problemas)
+Veja [diagnóstico e operação do Docker](docs/10-docker-e-operacao-do-mvp.md#solução-de-problemas)
 se algo falhar. Publicação em servidor é um procedimento separado deste teste local.
 
 ## Alternativa: executar sem Docker
@@ -361,7 +361,7 @@ inicialização do perfil padrão.
 ### 3. Prepare o primeiro acesso
 
 Não há usuário ou senha padrão nem criação automática de administrador na subida normal. Para criar o primeiro
-administrador com Docker, veja as [opções de provisionamento](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/10-Docker-e-operacao-do-MVP#primeiro-administrador).
+administrador com Docker, veja as [opções de provisionamento](docs/10-docker-e-operacao-do-mvp.md#primeiro-administrador).
 No fluxo manual sem containers, é necessário
 provisionar um usuário ativo na tabela `usuarios`, com senha codificada em BCrypt, e associá-lo ao perfil `ADMIN` pela
 tabela `usuarios_perfis`.
@@ -488,7 +488,7 @@ O refresh pode ser reutilizado até expirar, enquanto o usuário existir e estiv
 revoga o token anterior. Tokens emitidos no mesmo segundo podem ter conteúdo idêntico. O endpoint retorna
 `400` para refresh inválido, `401` para usuário inativo e `404` para usuário removido. Credenciais inválidas
 no filtro de acesso retornam `401` no formato JSON de erro da API. A ausência de credenciais em rota protegida
-mantém a resposta `403` da configuração de segurança. Veja a [matriz da revisão de autenticação na wiki](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/9-%E2%80%90-Testes-e-Rastreabilidade)
+mantém a resposta `403` da configuração de segurança. Veja a [matriz da revisão de autenticação](docs/09-testes-e-rastreabilidade.md)
 para cenários, decisões e limites da validação.
 
 | Perfil        | Permissões na API                                                                                                      |
@@ -658,7 +658,7 @@ node --test frontend/tests/listagem.test.cjs
 ```
 
 Os testes simulam a API e os elementos usados pelas funções de listagem para verificar carregamento, falhas e respostas
-atrasadas nas cinco telas. Não validam o layout ou a navegação em um navegador real. Veja os [cenários e limites na wiki](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/9-%E2%80%90-Testes-e-Rastreabilidade).
+atrasadas nas cinco telas. Não validam o layout ou a navegação em um navegador real. Veja os [cenários e limites](docs/09-testes-e-rastreabilidade.md).
 
 Além das telas operacionais implementadas, permanecem os seguintes pontos:
 
@@ -673,14 +673,13 @@ Além das telas operacionais implementadas, permanecem os seguintes pontos:
 
 ## Planejamento e acompanhamento das tarefas
 
-As tarefas começaram a ser planejadas no **Jira**. Posteriormente, todo o trabalho que já havia sido realizado foi
-migrado para o **GitHub Projects**, que passou a centralizar o acompanhamento do projeto. O quadro público facilita
-a consulta do histórico e da evolução do sistema, inclusive por recrutadores.
-
-- [Acessar o quadro no GitHub Projects](https://github.com/users/matheus-vsm/projects/3)
+O [GitHub Projects](https://github.com/users/matheus-vsm/projects/3) centraliza o planejamento e o histórico das tarefas.
+Consulte o [guia de acompanhamento](docs/06-github-projects.md) para relacionar os cards às issues e aos pull requests.
 
 ## Documentação complementar
 
-- [Wiki — entendimento do problema e requisitos](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki)
-- [Wiki — modelagens UML](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki/4-%E2%80%90-Modelagens-do-Sistema-(UML))
+- [Documentação do projeto](docs/README.md)
+- [Requisitos](docs/02-requisitos.md)
+- [Wiki do GitHub](https://github.com/matheus-vsm/SistemaSalgadosDaLucia/wiki)
+- [Modelagens UML](docs/04-modelagens-uml.md)
 - [Instagram da Salgados da Lúcia](https://www.instagram.com/salgadosdaluciakojima/)
